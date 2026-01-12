@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hippo Cloud Technologies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="icon" href="https://hippoclouds.com/wp-content/uploads/2024/02/images.jpg">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --border: #e2e8f0;
+            --error: #dc2626
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: #f0f9ff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+        }
+
+        .header {
+            text-align: center;
+            padding: 10px
+        }
+
+        .header img {
+            width: 200px
+        }
+
+        .header p {
+            color: #017bcf;
+            font-weight: 500
+        }
+
+        .form-content {
+            padding: 40px;
+            padding-top: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column
+        }
+
+        .field.full {
+            grid-column: span 2
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px
+        }
+
+        .helper {
+            font-size: 12px;
+            color: var(--error);
+            margin-top: 4px;
+            display: none
+        }
+
+        .radio-card-group {
+            display: flex;
+            gap: 15px
+        }
+
+        .radio-option {
+            flex: 1;
+            position: relative
+        }
+
+        .radio-option input {
+            position: absolute;
+            opacity: 0
+        }
+
+        .radio-label {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: .2s
+        }
+
+        .radio-option input:checked+.radio-label {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary)
+        }
+
+        button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 16px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer
+        }
+
+        button:disabled {
+            background: #94a3b8
+        }
+
+        @media (max-width:600px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .field.full {
+                grid-column: span 1
+            }
+
+            .form-content {
+                padding: 25px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <img src="https://hippoclouds.com/wp-content/uploads/2024/02/hippo-cloud-technlogies-logo-3.png">
+            <p>Learn from the Experts. Lead with Confidence</p>
+        </div>
+
+        <form id="regForm" class="form-content" novalidate>
+            <div class="grid">
+
+                <div class="field">
+                    <label>Full Name</label>
+                    <input name="fullName">
+                    <span class="helper">Full name is required</span>
+                </div>
+
+                <div class="field">
+                    <label>Email Address</label>
+                    <input type="email" name="email">
+                    <span class="helper">Valid email is required</span>
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input name="phone">
+                    <span class="helper">Phone number is required</span>
+                </div>
+
+                <div class="field">
+                    <label>Address</label>
+                    <input name="address">
+                    <span class="helper">Address is required</span>
+                </div>
+
+                <div class="field">
+                    <label>Gender</label>
+                    <div class="radio-card-group">
+                        <label class="radio-option"><input type="radio" name="gender" value="Male"><span
+                                class="radio-label">Male</span></label>
+                        <label class="radio-option"><input type="radio" name="gender" value="Female"><span
+                                class="radio-label">Female</span></label>
+                    </div>
+                    <span class="helper">Please select gender</span>
+                </div>
+
+                <div class="field">
+                    <label>Select Course</label>
+                    <select name="course" id="course">
+                        <option value="">Select Course</option>
+                        <option value="Full Stack">Full Stack Development</option>
+                        <option value="DevOps">DevOps</option>
+                        <option value="aws">AWS CC</option>
+                        <option value="php">Web & PHP</option>
+                        <option value=".net">ASP.NET Core</option>
+                        <option value="App">Mobile App Development</option>
+                        <option value="aiml">AI Mastery</option>
+                        <option value="digimarkert">Digital Marketing</option>
+                        <option value="bi">Power BI & SQL</option>
+                        <option value="tally">Tally Prime</option>
+                        <option value="designing">Graphic & Video Editing</option>
+                        <option value="ui/ux">UI / UX</option>
+                    </select>
+                    <span class="helper">Please select a course</span>
+                </div>
+
+                <div class="field" id="subCourseField" style="display:none">
+                    <label>Select Specialization</label>
+                    <select name="subCourse" id="subCourse"></select>
+                    <span class="helper">Please select specialization</span>
+                </div>
+
+                <div class="field">
+                    <label>Qualification</label>
+                    <input name="qualification">
+                </div>
+
+                <div class="field">
+                    <label>College / Company</label>
+                    <input name="college">
+                    <span class="helper">This field is required</span>
+                </div>
+
+                <div class="field">
+                    <label>Preferred Batch</label>
+                    <select name="batch">
+                        <option>Morning</option>
+                        <option>Evening</option>
+                        <option>Weekend</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>How did you find us?</label>
+                    <select name="source">
+                        <option value="">Select Source</option>
+                        <option>Website</option>
+                        <option>Walk-in</option>
+                        <option>Social Media</option>
+                        <option>Friend Referral</option>
+                        <option>Advertisement</option>
+                        <option>Other</option>
+                    </select>
+                    <span class="helper">Please select a source</span>
+                </div>
+
+                <div class="field full">
+                    <label>Skill Mode</label>
+                    <div class="radio-card-group">
+                        <label class="radio-option"><input type="radio" name="mode" value="Online" checked><span
+                                class="radio-label">Online</span></label>
+                        <label class="radio-option"><input type="radio" name="mode" value="Offline"><span
+                                class="radio-label">Offline</span></label>
+                    </div>
+                </div>
+
+                <div class="field full">
+                    <label>Additional Comments</label>
+                    <textarea name="comments"></textarea>
+                </div>
+
+            </div>
+            <button id="submitBtn">Register Now</button>
+        </form>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyRhV4egxVPMIJ6zfzvu1PX5NNeJ87_-7OUVcFM5XL28ruwpfdzpnK_hX16fA04_cXwdA/exec';
+
+        const courseMap = {
+            "Full Stack": ["MERN", "Java", "Python", ".NET"],
+            "App": ["Flutter", "React Native"],
+            "aiml": ["Python + AI/ML", "Python + Data Science", "Gen-AI"],
+            "designing": ["Graphic Design", "Video Editing", "Graphic + Video"]
+        };
+
+        const course = document.getElementById("course");
+        const subCourseField = document.getElementById("subCourseField");
+        const subCourse = document.getElementById("subCourse");
+
+        course.addEventListener("change", () => {
+            subCourse.innerHTML = "";
+            if (courseMap[course.value]) {
+                subCourse.add(new Option("Select Specialization", ""));
+                courseMap[course.value].forEach(v => subCourse.add(new Option(v, v)));
+                subCourseField.style.display = "flex";
+            } else {
+                subCourseField.style.display = "none";
+                subCourse.value = "";
+            }
+        });
+
+        document.getElementById("regForm").addEventListener("submit", e => {
+            e.preventDefault();
+
+            let valid = true;
+
+            document.querySelectorAll(".field").forEach(f => {
+                const helper = f.querySelector(".helper");
+                const input = f.querySelector("input, select, textarea");
+                if (!input) return;
+
+                // subCourse validation only when visible
+                if (input.name === "subCourse") {
+                    if (subCourseField.style.display !== "none" && !input.value) {
+                        helper.style.display = "block";
+                        valid = false;
+                    } else {
+                        helper.style.display = "none";
+                    }
+                    return;
+                }
+
+                // Radio validation
+                if (input.type === "radio") {
+                    const checked = f.querySelector('input[type="radio"]:checked');
+                    if (!checked && helper) {
+                        helper.style.display = "block";
+                        valid = false;
+                    } else if (helper) {
+                        helper.style.display = "none";
+                    }
+                    return;
+                }
+
+                // Normal fields
+                if (!input.value.trim() && helper && !["qualification", "batch", "comments"].includes(input.name)) {
+                    helper.style.display = "block";
+                    valid = false;
+                } else if (helper) {
+                    helper.style.display = "none";
+                }
+            });
+
+            if (!valid) return;
+
+            const formData = new FormData(e.target);
+
+            const payload = {
+                fullName: formData.get("fullName").trim(),
+                email: formData.get("email").trim(),
+                phone: formData.get("phone").trim(),
+                address: formData.get("address").trim(),
+                gender: formData.get("gender") || "N/A",
+                course: formData.get("course"),
+                subCourse: subCourseField.style.display !== "none" ? formData.get("subCourse") : "N/A",
+                qualification: formData.get("qualification").trim(),
+                college: formData.get("college").trim(),
+                batch: formData.get("batch"),
+                source: formData.get("source"),
+                mode: formData.get("mode"),
+                comments: formData.get("comments").trim()
+            };
+
+            const btn = document.getElementById("submitBtn");
+            btn.disabled = true;
+            btn.innerText = "Synchronizing with Server...";
+
+            fetch(scriptURL, {
+                method: "POST",
+                body: new URLSearchParams(payload).toString(),
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                mode: "no-cors"
+            })
+                .then(() => {
+                    Swal.fire("Success", "Registration Complete!", "success");
+                    e.target.reset();
+                    subCourseField.style.display = "none";
+                })
+                .catch(() => Swal.fire("Error", "Submission failed", "error"))
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.innerText = "Register Now";
+                });
+        });
+    </script>
+
+</body>
+
+</html>
